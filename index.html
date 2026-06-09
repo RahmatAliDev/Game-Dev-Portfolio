@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahmat Ali | Unity Game Developer Portfolio</title>
+    <meta name="description" content="Rahmat Ali - Unity 2D/3D & WebGL Game Developer with 3+ years experience. C# Engineer, Shader Wizard, Cross-Platform Specialist. Portfolio showcasing shipped games, technical skills, and game development expertise.">
+    <meta name="keywords" content="Unity Game Developer, C# Engineer, WebGL, Game Programmer, Unity 2D, Unity 3D, Shader Development, Game Portfolio, Lahore Pakistan">
+    <meta name="author" content="Rahmat Ali">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Rahmat Ali | Unity Game Developer Portfolio">
+    <meta property="og:description" content="Unity 2D/3D & WebGL Game Developer with 3+ years experience. 7-8 shipped client projects. C# Engineer & Shader Wizard.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourusername.github.io/portfolio/">
+    <meta property="og:image" content="https://yourusername.github.io/portfolio/preview.png">
+    <meta property="og:site_name" content="Rahmat Ali Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rahmat Ali | Unity Game Developer Portfolio">
+    <meta name="twitter:description" content="Unity 2D/3D & WebGL Game Developer with 3+ years experience. 7-8 shipped client projects.">
+    <meta name="twitter:image" content="https://yourusername.github.io/portfolio/preview.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1a1a1a;
+            --text: #f0e6d3;
+            --accent: #e74c3c;
+            --accent2: #3498db;
+            --card-bg: #252525;
+            --border: #555;
+            --pixel: #2ecc71;
+            --label-bg: #333;
+            --label-text: #f0e6d3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Pixel particles background */
+        .pixel-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+        }
+
+        .pixel-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--pixel);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 0.8; }
+        }
+
+        /* Navigation - Table of Contents */
+        .toc-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toc-box {
+            border: 3px solid var(--border);
+            border-radius: 8px;
+            padding: 25px 30px;
+            background: var(--card-bg);
+            position: relative;
+        }
+
+        .toc-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .toc-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .toc-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Section Labels */
+        .section-label {
+            display: inline-block;
+            background: var(--label-bg);
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 16px;
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            color: var(--label-text);
+            margin-bottom: 15px;
+            position: relative;
+            top: -12px;
+            left: 20px;
+        }
+
+        /* Section Container */
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-box {
+            border: 3px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            background: var(--card-bg);
+            position: relative;
+        }
+
+        /* Hero / Origin Story */
+        .hero-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .avatar-container {
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            border: 3px solid var(--border);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-glasses {
+            position: absolute;
+            top: 30%;
+            left: 18%;
+            width: 60px;
+            height: 20px;
+            background: #2d3436;
+            border-radius: 2px;
+        }
+
+        .avatar-glasses::after {
+            content: '';
+            position: absolute;
+            left: 70px;
+            width: 60px;
+            height: 20px;
+            background: #2d3436;
+            border-radius: 2px;
+        }
+
+        .avatar-mouth {
+            position: absolute;
+            bottom: 28%;
+            left: 35%;
+            width: 35px;
+            height: 12px;
+            background: #ff6b6b;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .stat-section {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .stat-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #444;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        .hero-quote {
+            margin-top: 25px;
+            font-family: 'VT323', monospace;
+            font-size: 22px;
+            color: #aaa;
+            line-height: 1.5;
+            max-width: 400px;
+        }
+
+        .pixel-guy {
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            font-size: 50px;
+            opacity: 0.7;
+        }
+
+        /* The Developer */
+        .dev-quote {
+            font-family: 'VT323', monospace;
+            font-size: 26px;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .dev-text {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .dev-text strong {
+            color: var(--text);
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .highlight-item {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .highlight-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .highlight-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .highlight-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .highlight-desc {
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* The Missions */
+        .missions-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .missions-placeholder .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            font-family: 'VT323', monospace;
+            font-size: 24px;
+            color: var(--accent);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Power-Ups */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-category {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            background: var(--card-bg);
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent);
+        }
+
+        .skill-category h4 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background: #333;
+            border: 1px solid #444;
+            border-radius: 15px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #ccc;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            transition: all 0.3s;
+        }
+
+        .cert-item:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .cert-icon {
+            font-size: 20px;
+        }
+
+        .cert-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent2));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding-left: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--card-bg);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-item h4 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .role {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .timeline-item .date {
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item ul li {
+            padding: 4px 0;
+            padding-left: 18px;
+            position: relative;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #aaa;
+        }
+
+        .timeline-item ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Contact */
+        .contact-form {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: #1a1a1a;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .send-btn {
+            background: #333;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            padding: 12px 30px;
+            color: var(--text);
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px dashed #444;
+            margin: 30px 0;
+        }
+
+        .find-me {
+            text-align: center;
+        }
+
+        .find-me-title {
+            font-family: 'VT323', monospace;
+            font-size: 22px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .contact-info-text {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .contact-info-text a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .contact-info-text a:hover {
+            color: var(--accent);
+        }
+
+        .visitor-count {
+            text-align: center;
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            color: #777;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            color: #555;
+            border-top: 2px dashed #333;
+            margin-top: 20px;
+        }
+
+        /* Death Counter */
+        .death-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--card-bg);
+            border: 3px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            z-index: 1000;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+        }
+
+        .death-count {
+            color: var(--accent);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .toc-links {
+                gap: 15px;
+            }
+            .toc-links a {
+                font-size: 16px;
+            }
+            .hero-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .pixel-guy {
+                display: none;
+            }
+            .section-box {
+                padding: 20px;
+            }
+            .death-counter {
+                font-size: 7px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pixel Background -->
+    <div class="pixel-bg" id="pixelBg"></div>
+
+    <!-- Table of Contents -->
+    <div class="toc-container" style="margin-top: 30px;">
+        <div class="toc-box">
+            <div class="toc-title">TABLE OF CONTENTS</div>
+            <div class="toc-links">
+                <a href="#origin">Chapter 1: Origin Story</a>
+                <a href="#developer">Chapter 2: The Developer</a>
+                <a href="#missions">Chapter 3: The Missions</a>
+                <a href="#powerups">Chapter 4: Power-Ups</a>
+                <a href="#contact">Chapter 5: Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Origin Story -->
+    <div class="section-container" id="origin">
+        <div class="section-label">Origin Story</div>
+        <div class="section-box">
+
+            <div class="hero-content">
+                <div class="avatar-container">
+                    <div class="avatar">
+                        <div class="avatar-glasses"></div>
+                        <div class="avatar-mouth"></div>
+                        RA
+                    </div>
+                </div>
+                <div class="stat-section">
+                    <div class="stat-title">CHARACTER STATS</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Class:</span>
+                        <span class="stat-value">Gameplay Programmer</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Level:</span>
+                        <span class="stat-value">Senior Dev</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Specialty:</span>
+                        <span class="stat-value">You Imagine, I Build It</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Weakness:</span>
+                        <span class="stat-value">Tea Shortage</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-quote">
+                Just a dev trying to make fun games. I love clean code and messy sketches.
+            </div>
+        </div>
+    </div>
+
+    <!-- The Developer -->
+    <div class="section-container" id="developer">
+        <div class="section-label">The Developer</div>
+        <div class="section-box fade-in">
+            <div class="dev-quote">"Coding Worlds into Existence!"</div>
+            <p class="dev-text">
+                With <strong>3+ years</strong> of hands-on experience in Unity, I specialize in transforming innovative ideas into immersive gaming experiences. 
+                My journey in game development is fueled by a passion for programming and a love for creative problem-solving.
+            </p>
+            <p class="dev-text">
+                When I'm not coding or brainstorming the next big idea, you'll find me diving into the latest games, 
+                drawing inspiration from every pixel and mechanic. Coding isn't just a job for me — it's a craft. 
+                I enjoy exploring new technologies and techniques to push the boundaries of what's possible in game development.
+            </p>
+            <p class="dev-text">
+                I am constantly on the lookout for new opportunities to expand my skill set and gain fresh perspectives. 
+                Working with different people allows me to grow both personally and professionally.
+            </p>
+            <p class="dev-text" style="text-align: center; font-family: 'VT323', monospace; font-size: 22px; color: var(--accent); margin-top: 20px;">
+                Let's connect and create something extraordinary together!
+            </p>
+
+            <div class="highlight-grid">
+                <div class="highlight-item">
+                    <div class="highlight-icon">⬆️</div>
+                    <div class="highlight-title">Promoted to Software Engineer</div>
+                    <div class="highlight-desc">Within 1 year at Infinity Up</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🚀</div>
+                    <div class="highlight-title">7-8 Shipped Projects</div>
+                    <div class="highlight-desc">2D, 3D, WebGL platforms</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🌍</div>
+                    <div class="highlight-title">Custom Localization</div>
+                    <div class="highlight-desc">5+ languages including Arabic RTL</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">😀</div>
+                    <div class="highlight-title">3,600 Emoji Support</div>
+                    <div class="highlight-desc">Custom system for Android & iOS</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Missions -->
+    <div class="section-container" id="missions">
+        <div class="section-label">The Missions</div>
+        <div class="section-box fade-in">
+            <div class="missions-placeholder">
+                <div class="icon">📦</div>
+                <div class="loading-text">Loading Missions...</div>
+                <p style="margin-top: 15px; color: #777; font-size: 14px;">
+                    Stay tuned! Projects will be loaded here soon.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Power-Ups -->
+    <div class="section-container" id="powerups">
+        <div class="section-label">Power-Ups</div>
+        <div class="section-box fade-in">
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>🎮 GAME ENGINES</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Unity 2D</span>
+                        <span class="skill-tag">Unity 3D</span>
+                        <span class="skill-tag">Unity WebGL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>💻 LANGUAGES</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">HLSL</span>
+                        <span class="skill-tag">Custom Shaders</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🌐 WEBGL</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Build Export</span>
+                        <span class="skill-tag">Brotli/Gzip</span>
+                        <span class="skill-tag">Loading Optimization</span>
+                        <span class="skill-tag">Browser Compatibility</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>💰 MONETIZATION</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AdMob</span>
+                        <span class="skill-tag">AppLovin</span>
+                        <span class="skill-tag">UnityAds</span>
+                        <span class="skill-tag">Facebook Audience</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🔧 BACKEND</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Firebase Auth</span>
+                        <span class="skill-tag">Realtime DB</span>
+                        <span class="skill-tag">Unity Analytics</span>
+                        <span class="skill-tag">Steam</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>👥 MULTIPLAYER</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Photon PUN</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>✨ SHADER DEV</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Shader Graph</span>
+                        <span class="skill-tag">Custom HLSL</span>
+                        <span class="skill-tag">Unity URP</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🏗️ PATTERNS</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Singleton</span>
+                        <span class="skill-tag">Observer</span>
+                        <span class="skill-tag">Factory</span>
+                        <span class="skill-tag">Abstract</span>
+                        <span class="skill-tag">Adapter</span>
+                        <span class="skill-tag">Repository</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>💉 DI FRAMEWORK</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Zenject</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>📁 VERSION CONTROL</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Unity Collab</span>
+                        <span class="skill-tag">Plastic SCM</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>📋 PROJECT TOOLS</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">JIRA</span>
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Slack</span>
+                        <span class="skill-tag">MS Teams</span>
+                        <span class="skill-tag">Zoom</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🎨 OTHER</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Adobe Photoshop</span>
+                        <span class="skill-tag">JetBrains Rider</span>
+                        <span class="skill-tag">Visual Studio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box fade-in" style="margin-top: 30px;">
+            <div style="font-family: 'Press Start 2P', cursive; font-size: 11px; color: var(--accent); margin-bottom: 20px; text-align: center;">
+                🏅 CERTIFICATIONS
+            </div>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <span class="cert-icon">🎓</span>
+                    <span class="cert-text">Unity Creative Core — Unity Technologies</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">🎮</span>
+                    <span class="cert-text">Game Design Essentials: Tools, Theories & Techniques</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">🤖</span>
+                    <span class="cert-text">AI Fundamentals</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">🧠</span>
+                    <span class="cert-text">AI for Brainstorming and Planning</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">⭐</span>
+                    <span class="cert-text">Unity Essentials Pathway — Unity Technologies</span>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">💻</span>
+                    <span class="cert-text">Advanced C Language Features</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box fade-in" style="margin-top: 30px;">
+            <div style="font-family: 'Press Start 2P', cursive; font-size: 11px; color: var(--accent); margin-bottom: 20px; text-align: center;">
+                💼 EXPERIENCE TIMELINE
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>INFINITY UP</h4>
+                    <div class="role">Software Engineer (Promoted)</div>
+                    <div class="date">Jan 2024 — Present | Lahore, Pakistan</div>
+                    <ul>
+                        <li>Lead game development across 2D, 3D, and WebGL titles</li>
+                        <li>Deliver WebGL builds optimized for browser performance</li>
+                        <li>Implement monetization systems (AdMob, AppLovin, UnityAds)</li>
+                        <li>Apply architectural patterns for scalable codebases</li>
+                        <li>Collaborate with cross-functional teams using JIRA, Slack, Figma</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>INFINITY UP</h4>
+                    <div class="role">Junior Software Engineer</div>
+                    <div class="date">Sep 2022 — Jan 2024 | Lahore, Pakistan</div>
+                    <ul>
+                        <li>Built core gameplay mechanics and UI systems for casual games</li>
+                        <li>Developed custom Localization Module (5+ languages, Arabic RTL)</li>
+                        <li>Engineered custom Emoji Support system (3,600 emojis)</li>
+                        <li>Contributed to 7-8 client game projects across genres</li>
+                        <li>Worked with Git, Unity Collab, and Plastic SCM</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>COLOR GAME STUDIO (CGS)</h4>
+                    <div class="role">Junior Unity Game Developer</div>
+                    <div class="date">Aug 2022 — Sep 2022 | Lahore, Pakistan</div>
+                    <ul>
+                        <li>Developed core mechanics for Dress-Up games</li>
+                        <li>Indian Grooming, Bridal Dress-Up, Word Search titles</li>
+                        <li>Built foundational Unity proficiency with clean C# code</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section-container" id="contact">
+        <div class="section-label">To Be Continued..</div>
+        <div class="section-box fade-in">
+            <div style="font-family: 'Press Start 2P', cursive; font-size: 16px; color: var(--text); margin-bottom: 25px;">
+                CONTACT ME
+            </div>
+
+            <div class="contact-form">
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" placeholder="Your name...">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Message:</label>
+                    <textarea rows="4" placeholder="Your message..."></textarea>
+                </div>
+                <button class="send-btn">Send!</button>
+            </div>
+
+            <hr class="divider">
+
+            <div class="find-me">
+                <div class="find-me-title">FIND ME ELSEWHERE:</div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/rahmatali-dev" target="_blank" class="social-link" title="LinkedIn">💼</a>
+                </div>
+                <div class="contact-info-text">
+                    <a href="mailto:RahmatAliDev@gmail.com">📧 RahmatAliDev@gmail.com</a>
+                </div>
+                <div class="contact-info-text">
+                    <a href="tel:+923036619230">📞 +92 303 6619230</a>
+                </div>
+                <div class="visitor-count">
+                    👁️ <span id="visitorCount">3,783</span> Visitors
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ❤️, ☕, and a lot of Debug.Log() statements</p>
+        <p style="margin-top: 8px; font-size: 14px;">© 2026 Rahmat Ali</p>
+    </footer>
+
+    <!-- Death Counter -->
+    <div class="death-counter">
+        <div>💀 Bugs Squashed</div>
+        <div class="death-count" id="deathCount">0</div>
+    </div>
+
+    <script>
+        // Pixel Background Animation
+        const pixelBg = document.getElementById('pixelBg');
+        for (let i = 0; i < 25; i++) {
+            const pixel = document.createElement('div');
+            pixel.className = 'pixel-particle';
+            pixel.style.left = Math.random() * 100 + '%';
+            pixel.style.top = Math.random() * 100 + '%';
+            pixel.style.animationDelay = Math.random() * 8 + 's';
+            pixel.style.animationDuration = (5 + Math.random() * 6) + 's';
+            pixelBg.appendChild(pixel);
+        }
+
+        // Death Counter Animation
+        const deathCount = document.getElementById('deathCount');
+        let count = 0;
+        const targetCount = 1337;
+        const increment = Math.ceil(targetCount / 100);
+
+        function animateCounter() {
+            if (count < targetCount) {
+                count = Math.min(count + increment, targetCount);
+                deathCount.textContent = count.toLocaleString();
+                requestAnimationFrame(animateCounter);
+            }
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        });
+        counterObserver.observe(deathCount);
+
+        // Scroll Fade-in Animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Visitor count animation
+        const visitorCount = document.getElementById('visitorCount');
+        let vCount = 0;
+        const vTarget = 3783;
+
+        function animateVisitors() {
+            if (vCount < vTarget) {
+                vCount = Math.min(vCount + Math.ceil(vTarget / 80), vTarget);
+                visitorCount.textContent = vCount.toLocaleString();
+                requestAnimationFrame(animateVisitors);
+            }
+        }
+
+        const visitorObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateVisitors();
+                    visitorObserver.unobserve(entry.target);
+                }
+            });
+        });
+        visitorObserver.observe(visitorCount);
+    </script>
+</body>
+</html>
